@@ -40,7 +40,7 @@ with apkg_connector.open('~/new.apkg', 'x') as destination:
 
 ```
 
-`DirectoryConnection` recurses into the given directory on initialization, gathering up a list of files. When iterated over, it goes through said list, opening one `FileConnection` (a subclass of `LineConnection`) at a time, returning the notes contained therein one by one.
+`DirectoryConnection` recurses into the given directory on initialization, gathering up a list of files. Alternatively, it can be initialized with a list of file paths. When iterated over, it goes through said list, opening one `FileConnection` (a subclass of `LineConnection`) at a time, returning the notes contained therein one by one.
 
 The notes update their source when modified (eg. when new notes get an id). In the above example, the connections close after any modifications have taken place, but what should happen when this is not the case? File-based notes could raise a `ConnectionError`, while ones from eg. Anki via Anki-Connect could just hold onto their connection (unless cached?).
 
