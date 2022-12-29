@@ -99,6 +99,6 @@ We should have a layer of abstraction, _connectors API_, to enable easy switchin
 
 Inline, inside the anchors/comments/image attributes --> no database --> nothing blocking running in parallel!
 
-Example: `{{id: anki-br-1612345678901-d08e0e5f954210b96b65fa26607121ec}}` - contains Anki note id and hash of fields (and tags?) to skip unchanged notes; images shall their hashes and unique filename (returned by Anki on upload) crammed into their attributes. Minimizing requests to Anki-Connect eliminates yet another bottleneck.
+Example: `{{id: anki-br-1612345678901-d08e0e5f954210b96b65fa26607121ec}}` - contains Anki note id and hash of fields [and tags](https://github.com/FooSoft/anki-connect/pull/369) to skip unchanged notes; images shall their hashes and unique filename (returned by Anki on upload) crammed into their attributes (or into a comment next to them where available). Minimizing requests to Anki-Connect eliminates yet another bottleneck.
 
 
