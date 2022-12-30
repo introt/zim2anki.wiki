@@ -10,7 +10,7 @@ These work independently from z2a.
 
 Many x2anki tools have a way of turning highlighted text into [cloze deletions](https://docs.ankiweb.net/editing.html?highlight=cloze#cloze-deletion). However, these require using a special note type, or a plugin like [Cloze Anything](https://github.com/matthayes/anki_cloze_anything).
 
-An alternative, which I haven't come across elsewhere, is to use CSS styling to hide the text. The following CSS will hide the text while answering, and reveal it while grading.
+An alternative, which I haven't come across elsewhere, is to use CSS styling to hide the text. The following CSS, based on [this StackOverflow thread](https://stackoverflow.com/questions/28615544/how-to-create-spoiler-text), will hide the text while answering, and reveal it while grading.
 
 Template > Styling:
 ```css
