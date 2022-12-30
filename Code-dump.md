@@ -2,6 +2,41 @@ As the publishable rewrite of my current tool isn't nearing completion any time 
 
 Todo: the file hash based conditional image updater/uploader is at least worth dumping; many x2anki tools lack media support.
 
+# Anki Card template hacks
+
+These work independently from z2a.
+
+## "Mini-cloze" using CSS
+
+Many x2anki tools have a way of turning highlighted text into [cloze deletions](https://docs.ankiweb.net/editing.html?highlight=cloze#cloze-deletion). However, these require using a special note type, or a plugin like [Cloze Anything](https://github.com/matthayes/anki_cloze_anything).
+
+An alternative, which I haven't come across elsewhere, is to use CSS styling to hide the text. The following CSS will hide the text while answering, and reveal it while grading.
+
+Template > Styling:
+```css
+mark { 
+  color: black; 
+  background-color:black;
+}
+```
+
+Template > Back Template:
+```html
+<style>mark{background-color:yellow}<style>
+```
+
+You can add the following to Template > Styling to reveal a single hidden segment by moving the cursor over it (`hover`) or via clicking it (`active`; helpful on mobile devices).
+
+```css
+mark:active, mark:hover { 
+  background-color:yellow; 
+}
+```
+
+The same principles apply to any style-able HTML tags, such as `<b>` and `<i>` which, unlike the `<mark>` tag (introduced in HTML5; Anki's editor still uses `<span>`), are available via most note creation means. You can combine multiple such stylings with multiple card templates to selectively hide text formatted in a certain way.
+
+Here I've opted to put the CSS into the Styling template instead of the Front template, but nothing stops you from putting it there either directly or by using custom fields ([note fields can be used inside the HTML code](https://stackoverflow.com/questions/70726981/conditional-formatting-of-anki-deck-class-style-with-javascript-based-on-a-hidde/74583433)).
+
 # JSON stuff
 
 ## JSON-based configuration including regex-patterns
