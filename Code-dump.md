@@ -35,7 +35,7 @@ mark:active, mark:hover {
 
 The same principles apply to any style-able HTML tags, such as `<b>` and `<i>` which, unlike the `<mark>` tag (introduced in HTML5; Anki's editor still uses `<span>`), are available via most note creation means. You can combine multiple such stylings with multiple card templates to selectively hide text formatted in a certain way.
 
-Here I've opted to put the CSS into the Styling template instead of the Front template, but nothing stops you from putting it there either directly or by using custom fields ([note fields can be used inside the HTML code](https://stackoverflow.com/questions/70726981/conditional-formatting-of-anki-deck-class-style-with-javascript-based-on-a-hidde/74583433)).
+Here I've opted to put the CSS into the Styling template instead of the Front template, but nothing stops you from putting it there either directly or by using custom fields ([note fields can be used inside the HTML code](https://stackoverflow.com/questions/70726981/conditional-formatting-of-anki-deck-class-style-with-javascript-based-on-a-hidde/74583433)). You can also substitute `mark` with `{{field name}}` in the CSS to select which formats to apply the style to (if any) using a custom field - just remember to wrap the whole thing with `{{#field name}}` and `{{/field name}}` to avoid errors when the field is empty!
 
 # JSON stuff
 
